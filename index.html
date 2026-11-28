@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيدلية الجحاوي | خبرة دوائية ورعاية متكاملة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #064e3b;
+      --emerald-mid: #047857;
+      --emerald-soft: #ecfdf5;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --bg-cream: #fafaf9;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --danger: #dc2626;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow: 0 12px 30px -8px rgba(6, 78, 59, 0.08);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* App Shell Layout (Sidebar + Workspace) */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--emerald);
+      color: #fff;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-title p {
+      font-size: 0.82rem;
+      color: #a7f3d0;
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-tab {
+      font-family: 'Tajawal', sans-serif;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #d1fae5;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-tab.active {
+      background: #fff;
+      color: var(--emerald);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .sidebar-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.88rem;
+    }
+
+    .sidebar-card strong {
+      display: block;
+      color: #fde68a;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .global-search {
+      display: flex;
+      align-items: center;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      width: 100%;
+      max-width: 400px;
+      transition: var(--transition);
+    }
+
+    .global-search:focus-within {
+      border-color: var(--emerald-mid);
+      background: #fff;
+    }
+
+    .global-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      padding: 4px 8px;
+      color: var(--ink);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: 'Tajawal', sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-mid);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-gold:hover {
+      background: #b45309;
+    }
+
+    .btn-soft {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+    }
+
+    .btn-soft:hover {
+      background: #d1fae5;
+    }
+
+    .cart-pill {
+      background: var(--gold-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 9px 18px;
+    }
+
+    .cart-badge {
+      background: var(--emerald);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    /* Tab Panels */
+    .content-area {
+      padding: 32px;
+      flex: 1;
+    }
+
+    .tab-view {
+      display: none;
+      animation: slideUp 0.3s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Banner */
+    .welcome-banner {
+      background: linear-gradient(125deg, #064e3b 0%, #065f46 60%, #92400e 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .ribbon {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.18);
+      color: #fde68a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .welcome-banner h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .welcome-banner p {
+      color: #ecfdf5;
+      margin-bottom: 22px;
+      font-size: 1.02rem;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .metrics-panel {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .metric-box {
+      background: rgba(0, 0, 0, 0.18);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #fde68a;
+    }
+
+    .metric-box span {
+      font-size: 0.82rem;
+      color: #d1fae5;
+    }
+
+    /* Section Headings & Grids */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-4px);
+      border-color: #a7f3d0;
+    }
+
+    /* Filter Bar */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      font-family: 'Tajawal', sans-serif;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      border-color: var(--emerald);
+    }
+
+    .chip.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+
+    /* Product Styling */
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .tag-category {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-offer {
+      background: var(--gold-soft);
+      color: #b45309;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .item-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--bg-cream);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .item-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .item-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .item-desc {
+      font-size: 0.92rem;
+      color: #44403c;
+      margin-bottom: 16px;
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .price-tag {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    /* Forms */
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      background: var(--bg-cream);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-box:focus {
+      border-color: var(--emerald);
+      background: #fff;
+    }
+
+    /* Cart Modal / Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      z-index: 150;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: #fff;
+      z-index: 160;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 20px;
+      background: var(--emerald);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-row {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-cream);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-cream);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: var(--emerald);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: var(--transition);
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 940px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        padding: 18px;
+      }
+      .side-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-tab {
+        white-space: nowrap;
+        width: auto;
+      }
+      .sidebar-card {
+        display: none;
+      }
+      .welcome-banner {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+      .content-area {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box" onclick="openTab('overview')">
+          <div class="brand-emblem">ج</div>
+          <div class="brand-title">
+            <h1>صيدلية الجحاوي</h1>
+            <p>Al-Gohawy Pharmacy</p>
+          </div>
+        </div>
+
+        <nav class="side-nav" role="tablist">
+          <button class="nav-tab active" data-tab="overview" onclick="openTab('overview')">🏡 الرئيسية</button>
+          <button class="nav-tab" data-tab="pharmacy" onclick="openTab('pharmacy')">💊 الأدوية والفيتامينات</button>
+          <button class="nav-tab" data-tab="cosmetics" onclick="openTab('cosmetics')">🌿 العناية والتجميل</button>
+          <button class="nav-tab" data-tab="devices" onclick="openTab('devices')">🩺 الأجهزة الطبية</button>
+          <button class="nav-tab" data-tab="prescription" onclick="openTab('prescription')">📋 اطلب روشتتك</button>
+          <button class="nav-tab" data-tab="branches" onclick="openTab('branches')">📍 الفروع والتواصل</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-card">
+        <strong>🕒 خدمة الطوارئ 24 ساعة</strong>
+        توصيل سريع لجميع الأحياء والقرى المجاورة.
+        <div style="margin-top: 8px; color: #fff; font-weight: 800;">📞 الخط المباشر: 16890</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="global-search">
+          <span>🔍</span>
+          <input type="text" id="topSearchInput" placeholder="ابحث عن دواء، جهاز ضغط، أو منتج عناية..." onkeyup="handleTopSearch(event)" />
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-soft" onclick="openTab('prescription')">📸 إرسال روشتة</button>
+          <button class="btn cart-pill" onclick="toggleDrawer(true)">
+            🛍️ سلة الطلبات
+            <span class="cart-badge" id="cartCounter">0</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="view-overview" class="tab-view active">
+          <div class="welcome-banner">
+            <div>
+              <span class="ribbon">✨ ثقة تمتد لأجيال في الرعاية الدوائية</span>
+              <h2>مرحباً بك في صيدلية الجحاوي</h2>
+              <p>نجمع بين الدقة الصيدلانية وتوافر كافة المستلزمات الطبية ومنتجات العناية بالأسرة مع استشارات متخصصة على مدار اليوم.</p>
+              <div class="banner-actions">
+                <button class="btn btn-gold" onclick="openTab('pharmacy')">تصفح الأدوية الآن</button>
+                <button class="btn btn-soft" onclick="openTab('devices')">الأجهزة الطبية المنزلية</button>
+              </div>
+            </div>
+
+            <div class="metrics-panel">
+              <div class="metric-box">
+                <strong>24/7</strong>
+                <span>خدمة متواصلة</span>
+              </div>
+              <div class="metric-box">
+                <strong>+5,000</strong>
+                <span>صنف دوائي وطبي</span>
+              </div>
+              <div class="metric-box">
+                <strong>35 دقيقة</strong>
+                <span>متوسط التوصيل</span>
+              </div>
+              <div class="metric-box">
+                <strong>100%</strong>
+                <span>منتجات معتمدة</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2>أقسام صيدلية الجحاوي</h2>
+              <p>انتقل مباشرة إلى القسم الذي تحتاجه بضغطة واحدة</p>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <div class="surface-card">
+              <div>
+                <div class="item-icon">💊</div>
+                <h3 class="item-name">الأدوية والمكملات</h3>
+                <p class="item-desc">أدوية الأمراض المزمنة، المسكنات، الفيتامينات، ومقويات المناعة بتخزين قياسي.</p>
+              </div>
+              <button class="btn btn-emerald" onclick="openTab('pharmacy')">دخول القسم</button>
+            </div>
+
+            <div class="surface-card">
+              <div>
+                <div class="item-icon">🌿</div>
+                <h3 class="item-name">العناية والتجميل</h3>
+                <p class="item-desc">منتجات العناية بالبشرة، الشعر، الأم والطفل من أشهر العلامات الطبية.</p>
+              </div>
+              <button class="btn btn-emerald" onclick="openTab('cosmetics')">دخول القسم</button>
+            </div>
+
+            <div class="surface-card">
+              <div>
+                <div class="item-icon">🩺</div>
+                <h3 class="item-name">الأجهزة الطبية</h3>
+                <p class="item-desc">أجهزة قياس الضغط والسكر، الترمومترات الرقمية، وأجهزة الاستنشاق المنزلية.</p>
+              </div>
+              <button class="btn btn-emerald" onclick="openTab('devices')">دخول القسم</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PHARMACY -->
+        <section id="view-pharmacy" class="tab-view">
+          <div class="section-head">
+            <div>
+              <h2>الأدوية والفيتامينات</h2>
+              <p>تصفية سريعة حسب الاستخدام الدوائي</p>
+            </div>
+          </div>
+
+          <div class="filter-strip" id="pharmacyFilters">
+            <button class="chip active" onclick="setFilter('pharmacy', 'الكل', this)">جميع الأدوية</button>
+            <button class="chip" onclick="setFilter('pharmacy', 'مسكنات', this)">مسكنات</button>
+            <button class="chip" onclick="setFilter('pharmacy', 'فيتامينات', this)">فيتامينات</button>
+            <button class="chip" onclick="setFilter('pharmacy', 'حساسية وبرد', this)">حساسية وبرد</button>
+          </div>
+
+          <div class="cards-grid" id="pharmacyGrid"></div>
+        </section>
+
+        <!-- TAB 3: COSMETICS -->
+        <section id="view-cosmetics" class="tab-view">
+          <div class="section-head">
+            <div>
+              <h2>العناية بالبشرة والشعر والطفل</h2>
+              <p>تركيبات طبية لطيفة ومناسبة للاستخدام اليومي</p>
+            </div>
+          </div>
+
+          <div class="filter-strip" id="cosmeticsFilters">
+            <button class="chip active" onclick="setFilter('cosmetics', 'الكل', this)">الكل</button>
+            <button class="chip" onclick="setFilter('cosmetics', 'بشرة', this)">العناية بالبشرة</button>
+            <button class="chip" onclick="setFilter('cosmetics', 'شعر', this)">العناية بالشعر</button>
+            <button class="chip" onclick="setFilter('cosmetics', 'أطفال', this)">عناية الأطفال</button>
+          </div>
+
+          <div class="cards-grid" id="cosmeticsGrid"></div>
+        </section>
+
+        <!-- TAB 4: MEDICAL DEVICES -->
+        <section id="view-devices" class="tab-view">
+          <div class="section-head">
+            <div>
+              <h2>الأجهزة والمستلزمات الطبية</h2>
+              <p>أجهزة دقيقة لمتابعة المؤشرات الحيوية في المنزل بضمان معتمد</p>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="devicesGrid"></div>
+        </section>
+
+        <!-- TAB 5: PRESCRIPTION & CONSULTATION -->
+        <section id="view-prescription" class="tab-view">
+          <div class="section-head">
+            <div>
+              <h2>اطلب روشتتك أو استشر الصيدلي</h2>
+              <p>أرسل بيانات الروشتة وسنقوم بتجهيزها وإبلاغك بالتكلفة قبل التوصيل</p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="surface-card">
+              <form onsubmit="handlePrescriptionSubmit(event)">
+                <div class="field">
+                  <label>الاسم بالكامل</label>
+                  <input type="text" id="rxName" class="input-box" required placeholder="أدخل اسمك" />
+                </div>
+                <div class="field">
+                  <label>رقم الموبايل</label>
+                  <input type="tel" id="rxPhone" class="input-box" required placeholder="01xxxxxxxxx" />
+                </div>
+                <div class="field">
+                  <label>العنوان بالتفصيل</label>
+                  <input type="text" id="rxAddress" class="input-box" required placeholder="الحي / الشارع / رقم العقار" />
+                </div>
+                <div class="field">
+                  <label>صورة الروشتة (اختياري)</label>
+                  <input type="file" class="input-box" accept="image/*" />
+                </div>
+                <div class="field">
+                  <label>أسماء الأدوية أو استفسارك</label>
+                  <textarea id="rxNotes" class="input-box" rows="4" required placeholder="اكتب أسماء الأدوية المطلوبة أو سؤالك للصيدلي..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-emerald" style="width: 100%;">إرسال الطلب للصيدلية ✓</button>
+              </form>
+              <div id="rxResult" style="display:none; margin-top:14px; padding:12px; border-radius:12px; background:var(--emerald-soft); color:var(--emerald); font-weight:700;"></div>
+            </div>
+
+            <div class="surface-card" style="justify-content: flex-start; gap: 16px;">
+              <h3 style="color: var(--emerald);">🛡️ إرشادات صيدلية الجحاوي</h3>
+              <p class="item-desc">• يتم مراجعة كل روشتة بواسطة صيدلي مرخص للتأكد من الجرعات المناسبة.</p>
+              <p class="item-desc">• في حال عدم توفر اسم تجاري معين، نتواصل معك لعرض البديل المطابق في المادة الفعالة.</p>
+              <p class="item-desc">• نلتزم بسلسلة التبريد الكاملة للأنسولين والقطرات واللقاحات أثناء النقل.</p>
+              <div style="background: var(--gold-soft); padding: 14px; border-radius: 12px; color: #92400e; font-weight: 700;">
+                💡 نصيحة: احتفظ بقائمة أدويتك المزمنة لتسهيل إعادة صرفها شهرياً بخصم خاص.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: BRANCHES & CONTACT -->
+        <section id="view-branches" class="tab-view">
+          <div class="section-head">
+            <div>
+              <h2>فروع صيدلية الجحاوي</h2>
+              <p>نخدمكم في مواقع متعددة على مدار الساعة</p>
+            </div>
+          </div>
+
+          <div class="cards-grid" style="margin-bottom: 24px;">
+            <div class="surface-card">
+              <div>
+                <span class="tag-category">الفرع الرئيسي</span>
+                <h3 class="item-name" style="margin-top: 10px;">فرع ميدان المحطة</h3>
+                <p class="item-sub">ميدان المحطة الرئيسي — بجوار برج الأطباء</p>
+                <p class="item-desc">مفتوح 24 ساعة يومياً • يتوفر قياس ضغط وسكر مجاني.</p>
+              </div>
+              <button class="btn btn-soft" onclick="showToast('تم نسخ موقع فرع ميدان المحطة')">📍 نسخ العنوان</button>
+            </div>
+
+            <div class="surface-card">
+              <div>
+                <span class="tag-offer">فرع الخدمة السريعة</span>
+                <h3 class="item-name" style="margin-top: 10px;">فرع شارع الجمهورية</h3>
+                <p class="item-sub">تقاطع شارع الجمهورية مع الحديقة المركزية</p>
+                <p class="item-desc">يومياً من 8 صباحاً حتى 3 فجراً • قسم متكامل للعناية بالبشرة.</p>
+              </div>
+              <button class="btn btn-soft" onclick="showToast('تم نسخ موقع فرع شارع الجمهورية')">📍 نسخ العنوان</button>
+            </div>
+
+            <div class="surface-card">
+              <div>
+                <span class="tag-category">خدمة العملاء</span>
+                <h3 class="item-name" style="margin-top: 10px;">التواصل المباشر</h3>
+                <p class="item-sub">الخط الساخن الموحد: 16890</p>
+                <p class="item-desc">واتساب الطلبات السريعة: 01000016890</p>
+              </div>
+              <button class="btn btn-emerald" onclick="showToast('تم نسخ الرقم الموحد: 16890')">📞 نسخ الرقم</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <span>© <span id="yearNow"></span> صيدلية الجحاوي — جميع الحقوق محفوظة</span>
+        <span>المعلومات المعروضة للتوعية الصحية ولا تغني عن استشارة الطبيب</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>🛍️ سلة صيدلية الجحاوي</h3>
+      <button class="step-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-body" id="cartList"></div>
+    <div class="drawer-foot">
+      <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <span>المجموع الفرعي:</span>
+        <strong id="subAmount">0 ج.م</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+        <span>التوصيل:</span>
+        <strong id="shipAmount">0 ج.م</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:800; color:var(--emerald); border-top:1px solid var(--line); padding-top:10px; margin-bottom:14px;">
+        <span>الإجمالي:</span>
+        <span id="grandAmount">0 ج.م</span>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="completeOrder()">إتمام الطلب الآن</button>
+    </div>
+  </aside>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+    const catalog = [
+      { id: 101, group: 'pharmacy', cat: 'مسكنات', icon: '💊', name: 'إيبوبروفين 400 مجم', sub: '20 قرص مغلف', desc: 'مسكن فعال للآلام ومضاد للالتهابات وخافض للحرارة.', price: 42, badge: 'متوفر' },
+      { id: 102, group: 'pharmacy', cat: 'فيتامينات', icon: '🌟', name: 'أوميجا 3 بلس 1000 مجم', sub: '30 كبسولة جيلاتينية', desc: 'يدعم صحة القلب والتركيز والمفاصل.', price: 165, badge: 'الأكثر طلباً' },
+      { id: 103, group: 'pharmacy', cat: 'حساسية وبرد', icon: '🍃', name: 'لوراتادين 10 مجم', sub: '10 أقراص • لا يسبب النعاس', desc: 'لتخفيف أعراض الحساسية الموسمية والعطس والرشح.', price: 38, badge: 'متوفر' },
+      { id: 104, group: 'pharmacy', cat: 'فيتامينات', icon: '🦴', name: 'كالسيوم + ماغنسيوم + زنك', sub: '30 قرص', desc: 'مكمل متكامل لدعم صحة العظام والعضلات.', price: 110, badge: 'متوفر' },
+
+      { id: 201, group: 'cosmetics', cat: 'بشرة', icon: '🧴', name: 'كريم بانثينول مرطب ومجدد', sub: '50 جم • لجميع أنواع البشرة', desc: 'يهدئ تهيج البشرة ويرطب المناطق الجافة بفعالية.', price: 55, badge: 'متوفر' },
+      { id: 202, group: 'cosmetics', cat: 'شعر', icon: '💧', name: 'لوشن مقوي لبصيلات الشعر', sub: '120 مل • خالٍ من البارابين', desc: 'يساعد على تقوية الجذور وتقليل التساقط اليومي.', price: 230, badge: 'عرض خاص' },
+      { id: 203, group: 'cosmetics', cat: 'أطفال', icon: '👶', name: 'كريم عناية وحماية للأطفال', sub: '100 مل • تركيبة لطيفة', desc: 'يحمي بشرة الطفل الحساسة من الالتهابات والجفاف.', price: 95, badge: 'متوفر' },
+      { id: 204, group: 'cosmetics', cat: 'بشرة', icon: '☀️', name: 'جل واقي شمس غير دهني SPF 50', sub: '50 مل • للبشرة المختلطة والدهنية', desc: 'حماية عالية من أشعة الشمس دون لمعان.', price: 275, badge: 'متوفر' },
+
+      { id: 301, group: 'devices', cat: 'أجهزة', icon: '🩺', name: 'جهاز قياس ضغط الدم الديجيتال', sub: 'شاشة كبيرة + ذاكرة قراءات', desc: 'قياس دقيق وسريع لضغط الدم والنبض للاستخدام المنزلي.', price: 890, badge: 'ضمان سنتين' },
+      { id: 302, group: 'devices', cat: 'أجهزة', icon: '🩸', name: 'جهاز قياس السكر بالدم + 25 شريط', sub: 'نتيجة خلال 5 ثوانٍ', desc: 'سهل الاستخدام مع عينة دم صغيرة جداً.', price: 540, badge: 'ضمان مدى الحياة' },
+      { id: 303, group: 'devices', cat: 'أجهزة', icon: '🌡️', name: 'ترمومتر رقمي مرن سريع القراءة', sub: 'مقاوم للماء', desc: 'قياس دقيق لدرجة الحرارة للأطفال والكبار.', price: 120, badge: 'متوفر' }
+    ];
+
+    let activeFilters = { pharmacy: 'الكل', cosmetics: 'الكل' };
+    let searchQuery = '';
+    let basket = [];
+
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      const panel = document.getElementById(`view-${tabId}`);
+      if (panel) panel.classList.add('active');
+    }
+
+    function setFilter(group, category, el) {
+      activeFilters[group] = category;
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderAllGrids();
+    }
+
+    function handleTopSearch(e) {
+      searchQuery = e.target.value.trim().toLowerCase();
+      if (searchQuery.length > 0) {
+        const firstMatch = catalog.find(i =>
+          i.name.toLowerCase().includes(searchQuery) ||
+          i.desc.toLowerCase().includes(searchQuery)
+        );
+        if (firstMatch) openTab(firstMatch.group);
+      }
+      renderAllGrids();
+    }
+
+    function cardTemplate(item) {
+      return `
+        <div class="surface-card">
+          <div>
+            <div class="item-header">
+              <span class="tag-category">${item.cat}</span>
+              <span class="tag-offer">${item.badge}</span>
+            </div>
+            <div class="item-icon">${item.icon}</div>
+            <h3 class="item-name">${item.name}</h3>
+            <div class="item-sub">${item.sub}</div>
+            <p class="item-desc">${item.desc}</p>
+          </div>
+          <div class="item-footer">
+            <span class="price-tag">${item.price} ج.م</span>
+            <button class="btn btn-emerald" onclick="addBasket(${item.id})">+ إضافة</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGroup(groupName, containerId) {
+      const catFilter = activeFilters[groupName] || 'الكل';
+      const items = catalog.filter(item => {
+        const matchGroup = item.group === groupName;
+        const matchCat = catFilter === 'الكل' || item.cat === catFilter;
+        const matchSearch = !searchQuery || item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery);
+        return matchGroup && matchCat && matchSearch;
+      });
+
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.length
+        ? items.map(cardTemplate).join('')
+        : '<div class="surface-card"><p>لا توجد نتائج مطابقة لبحثك في هذا القسم.</p></div>';
+    }
+
+    function renderAllGrids() {
+      renderGroup('pharmacy', 'pharmacyGrid');
+      renderGroup('cosmetics', 'cosmeticsGrid');
+      renderGroup('devices', 'devicesGrid');
+    }
+
+    function addBasket(id) {
+      const product = catalog.find(p => p.id === id);
+      if (!product) return;
+      const found = basket.find(b => b.id === id);
+      if (found) found.qty++;
+      else basket.push({ ...product, qty: 1 });
+      renderBasket();
+      showToast(`أُضيف "${product.name}" إلى سلة الجحاوي`);
+    }
+
+    function updateQty(id, delta) {
+      const item = basket.find(b => b.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) basket = basket.filter(b => b.id !== id);
+      renderBasket();
+    }
+
+    function renderBasket() {
+      const counter = document.getElementById('cartCounter');
+      const list = document.getElementById('cartList');
+      const subEl = document.getElementById('subAmount');
+      const shipEl = document.getElementById('shipAmount');
+      const grandEl = document.getElementById('grandAmount');
+
+      counter.textContent = basket.reduce((sum, i) => sum + i.qty, 0);
+
+      if (!basket.length) {
+        list.innerHTML = '<p style="text-align:center; color:var(--muted); margin-top:40px;">السلة فارغة حالياً</p>';
+        subEl.textContent = '0 ج.م';
+        shipEl.textContent = '0 ج.م';
+        grandEl.textContent = '0 ج.م';
+        return;
+      }
+
+      list.innerHTML = basket.map(i => `
+        <div class="cart-row">
+          <div>
+            <strong>${i.icon} ${i.name}</strong>
+            <div style="font-size:0.84rem; color:var(--muted);">${i.price} ج.م × ${i.qty}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="step-btn" onclick="updateQty(${i.id}, -1)">-</button>
+            <strong>${i.qty}</strong>
+            <button class="step-btn" onclick="updateQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const sub = basket.reduce((s, i) => s + i.price * i.qty, 0);
+      const ship = sub >= 350 ? 0 : 20;
+      subEl.textContent = `${sub} ج.م`;
+      shipEl.textContent = ship === 0 ? 'مجاني' : `${ship} ج.م`;
+      grandEl.textContent = `${sub + ship} ج.م`;
+    }
+
+    function toggleDrawer(state) {
+      document.getElementById('cartDrawer').classList.toggle('open', state);
+      document.getElementById('drawerOverlay').classList.toggle('open', state);
+    }
+
+    function completeOrder() {
+      if (!basket.length) {
+        showToast('السلة فارغة، أضف منتجات أولاً');
+        return;
+      }
+      basket = [];
+      renderBasket();
+      toggleDrawer(false);
+      showToast('تم تأكيد طلبك بنجاح! فريق صيدلية الجحاوي يجهز طلبك الآن');
+    }
+
+    function handlePrescriptionSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('rxName').value.trim();
+      const res = document.getElementById('rxResult');
+      res.style.display = 'block';
+      res.textContent = `شكراً يا ${name}، تم استلام طلبك بنجاح وسيتواصل معك الصيدلي خلال دقائق.`;
+      e.target.reset();
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    renderAllGrids();
+    renderBasket();
+  </script>
+</body>
+</html>
